@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ experience.company_name }} - Interview Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h1 class="section-title">{{ experience.company_name }}</h1>
+                <small class="text-muted">
+                    Posted by <strong>{{ experience.user.username }}</strong> on {{ experience.created_at|date:"M d, Y H:i" }}
+                </small>
+            </div>
+            <div class="d-flex gap-2">
+                {% if experience.user == user %}
+                <a href="{% url 'experience-update' experience.pk %}" class="btn btn-secondary">
+                    <i class="fas fa-edit"></i> Edit
+                </a>
+                <a href="{% url 'experience-delete' experience.pk %}" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Delete
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Basic Info Cards -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card shadow border-0">
+            <div class="card-body text-center py-4">
+                <i class="fas fa-briefcase fs-3 mb-3" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                <p class="text-muted mb-1">Position</p>
+                <h5 class="mb-0">{{ experience.role }}</h5>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card shadow border-0">
+            <div class="card-body text-center py-4">
+                <i class="fas fa-signal fs-3 mb-3" style="background: var(--warning-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                <p class="text-muted mb-1">Difficulty</p>
+                <span class="badge badge-{{ experience.difficulty|lower }} fs-6">{{ experience.difficulty }}</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card shadow border-0">
+            <div class="card-body text-center py-4">
+                {% if experience.result == 'Selected' %}
+                <i class="fas fa-check-circle fs-3 mb-3" style="background: var(--success-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                {% elif experience.result == 'Rejected' %}
+                <i class="fas fa-check-circle fs-3 mb-3" style="background: var(--danger-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                {% else %}
+                <i class="fas fa-check-circle fs-3 mb-3" style="background: var(--warning-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                {% endif %}
+                <p class="text-muted mb-1">Result</p>
+                <span class="badge badge-{{ experience.result|lower }} fs-6">{{ experience.result }}</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card shadow border-0">
+            <div class="card-body text-center py-4">
+                <i class="fas fa-layer-group fs-3 mb-3" style="background: var(--success-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                <p class="text-muted mb-1">Rounds</p>
+                <h5 class="mb-0">{{ experience.rounds }}</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Detailed Information -->
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <div class="card shadow border-0">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-calendar"></i> Interview Details</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label"><strong>Interview Date</strong></label>
+                        <p class="form-control-plaintext">{{ experience.interview_date|date:"l, F j, Y" }}</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label"><strong>Created On</strong></label>
+                        <p class="form-control-plaintext">{{ experience.created_at|date:"l, F j, Y \a\t H:i" }}</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label"><strong>Last Updated</strong></label>
+                        <p class="form-control-plaintext">{{ experience.updated_at|date:"l, F j, Y \a\t H:i" }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Questions -->
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <div class="card shadow border-0">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-question-circle"></i> Interview Questions Asked</h5>
+            </div>
+            <div class="card-body">
+                <div style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); padding: 1.5rem; border-radius: 8px; line-height: 1.8;">
+                    {{ experience.questions|linebreaks }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tips and Suggestions -->
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <div class="card shadow border-0">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-lightbulb"></i> Tips & Suggestions</h5>
+            </div>
+            <div class="card-body">
+                <div style="background: linear-gradient(135deg, rgba(17, 153, 142, 0.1) 0%, rgba(56, 239, 125, 0.1) 100%); padding: 1.5rem; border-radius: 8px; line-height: 1.8;">
+                    {{ experience.tips|linebreaks }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="row">
+    <div class="col-lg-12">
+        <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+            <a href="{% url 'experience-list' %}" class="btn btn-secondary btn-lg">
+                <i class="fas fa-arrow-left"></i> Back to Experiences
+            </a>
+            <div>
+                <a href="{% url 'experience-update' experience.pk %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-edit"></i> Edit Experience
+                </a>
+                <a href="{% url 'experience-delete' experience.pk %}" class="btn btn-danger btn-lg">
+                    <i class="fas fa-trash"></i> Delete Experience
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

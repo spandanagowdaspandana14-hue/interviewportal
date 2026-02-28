@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}AI Assistant - Interview Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <h1 class="section-title">
+            <i class="fas fa-robot"></i> AI Interview Assistant
+        </h1>
+        <p class="sub-title">Get instant AI-powered guidance on interview preparation</p>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Chat History Sidebar -->
+    <div class="col-lg-3 mb-4 d-none d-lg-block">
+        <div class="card shadow border-0">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-history"></i> Chat History</h5>
+            </div>
+            <div class="card-body p-0" style="max-height: 600px; overflow-y: auto;">
+                {% if chat_history %}
+                    <div class="list-group list-group-flush">
+                        {% for message in chat_history|slice:"-10:" %}
+                            <div class="list-group-item py-2">
+                                <small class="text-muted">{{ message.created_at|date:"H:i" }}</small>
+                                <p class="mb-0 mt-1" style="font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                    {{ message.message }}
+                                </p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="p-3 text-center text-muted">
+                        <i class="fas fa-inbox fs-4 mb-2 d-block"></i>
+                        <small>No chat history yet</small>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Chat Area -->
+    <div class="col-lg-9 mb-4">
+        <div class="card shadow border-0 h-100">
+            <!-- Chat Messages -->
+            <div class="card-body p-4" id="chatMessages" style="height: 500px; overflow-y: auto; background: linear-gradient(135deg, rgba(102, 126, 234, 0.03) 0%, rgba(118, 75, 162, 0.03) 100%);">
+                {% if chat_history %}
+                    {% for message in chat_history %}
+                        <!-- User Message -->
+                        <div class="mb-3 text-end">
+                            <div class="d-inline-block" style="max-width: 75%; background: var(--primary-gradient); color: white; padding: 12px 16px; border-radius: 12px; text-align: left;">
+                                <p class="mb-0">{{ message.message }}</p>
+                                <small style="opacity: 0.8;">{{ message.created_at|date:"H:i" }}</small>
+                            </div>
+                        </div>
+                        
+                        <!-- AI Response -->
+                        <div class="mb-3">
+                            <div class="d-inline-block" style="max-width: 95%; background: #f0f0f0; color: #333; padding: 12px 16px; border-radius: 12px; border-left: 4px solid #667eea;">
+                                <p class="mb-0" style="font-size: 0.95rem;">{{ message.response|safe }}</p>
+                                <small style="color: #999;">AI Assistant</small>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-robot fs-1 mb-3 d-block" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                        <h5>Welcome to AI Interview Assistant</h5>
+                        <p class="text-muted mb-3">Ask me anything about interview preparation!</p>
+                        <div class="row">
+                            <div class="col-md-6 mx-auto">
+                                <div class="list-group list-group-flush text-start">
+                                    <div class="list-group-item border-0">
+                                        <small class="text-muted">💡 Try asking:</small><br>
+                                        <small>"Tell me Python interview questions"</small>
+                                    </div>
+                                    <div class="list-group-item border-0">
+                                        <small class="text-muted">💡 Try asking:</small><br>
+                                        <small>"What are HR interview tips?"</small>
+                                    </div>
+                                    <div class="list-group-item border-0">
+                                        <small class="text-muted">💡 Try asking:</small><br>
+                                        <small>"Help me prepare for Google"</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <!-- Input Form -->
+            <div class="card-footer" style="background: #f8f9fa; border-top: 1px solid #dee2e6;">
+                <form method="post" id="chatForm">
+                    {% csrf_token %}
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="chat-input" name="message" placeholder="Ask me anything about interviews, companies, or preparation tips..." required>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Send
+                        </button>
+                    </div>
+                </form>
+                <small class="text-muted d-block mt-2">
+                    <i class="fas fa-lightbulb"></i> Tip: Ask about companies, technologies, HR tips, or general interview preparation!
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Action Buttons -->
+<div class="row">
+    <div class="col-lg-9">
+        <div class="card shadow border-0">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-comments"></i> Popular Topics</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-outline-primary w-100 quick-topic" data-topic="Python interview questions">
+                            <i class="fab fa-python"></i> Python
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-outline-primary w-100 quick-topic" data-topic="HR interview tips">
+                            <i class="fas fa-handshake"></i> HR Tips
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-outline-primary w-100 quick-topic" data-topic="Google interview preparation">
+                            <i class="fab fa-google"></i> Google
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-outline-primary w-100 quick-topic" data-topic="System design interview">
+                            <i class="fas fa-network-wired"></i> System Design
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Auto-scroll to bottom of chat
+    function scrollToBottom() {
+        var chatMessages = document.getElementById('chatMessages');
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+    
+    // Scroll on page load
+    window.addEventListener('load', scrollToBottom);
+    
+    // Quick topic buttons
+    document.querySelectorAll('.quick-topic').forEach(function(button) {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            var topic = this.dataset.topic;
+            document.getElementById('chat-input').value = topic;
+        });
+    });
+</script>
+{% endblock %}

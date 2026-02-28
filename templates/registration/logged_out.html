@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Logged Out - Interview Portal{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-6 mx-auto">
+        <div class="card shadow border-0 mt-5">
+            <div class="card-body text-center py-5">
+                <!-- Success Icon -->
+                <div style="font-size: 3rem; margin-bottom: 20px;">
+                    <i class="fas fa-check-circle" style="background: var(--success-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                </div>
+                
+                <h2 class="mb-3">You've Been Logged Out</h2>
+                <p class="text-muted mb-4">You have been successfully logged out from your account. Thank you for using the Interview Experience Sharing Portal!</p>
+                
+                <!-- Info Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <i class="fas fa-shield-alt mb-3" style="font-size: 1.5rem; color: #667eea;"></i>
+                                <h6>Secure Session</h6>
+                                <small class="text-muted">Your session has been securely terminated</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <i class="fas fa-lock mb-3" style="font-size: 1.5rem; color: #667eea;"></i>
+                                <h6>Privacy Protected</h6>
+                                <small class="text-muted">Your personal data is safe</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="d-grid gap-2 d-md-flex justify-content-center">
+                    <a href="{% url 'login' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-sign-in-alt"></i> Log In Again
+                    </a>
+                    <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-lg">
+                        <i class="fas fa-home"></i> Go Home
+                    </a>
+                </div>
+                
+                <!-- Additional Message -->
+                <div class="mt-4 pt-3 border-top">
+                    <p class="text-muted small mb-0">
+                        <i class="fas fa-info-circle"></i> 
+                        We hope you found the Interview Experience Portal helpful. Good luck with your interviews!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
